@@ -81,8 +81,8 @@ order: 1
 Body text, - bullet lists, [links](https://example.com) and so on.
 ```
 
-- Put images in `public/images/`. `image` is the **card thumbnail**, cropped to 4:1. `banner` is the **large header** at the top of the post page, cropped to a wide strip. If a post has no `banner`, the header uses `image`. Keep the important part of each image near the middle.
-- Banners can add `position` (`left`, `right`, `top`, `bottom`, or combinations like `right top`) to choose which part is kept when the image is cropped to the header shape. The default is the center.
+- Put images in `public/images/`. `image` is the **card thumbnail**, cropped to 400×250 (8:5). `banner` is the **large header** at the top of the post page, cropped to a wide strip. If a post has no `banner`, the header uses `image`. Keep the important part of each image near the middle.
+- `image` and `banner` can each add `position` (`left`, `right`, `top`, `bottom`, or combinations like `right top`) to choose which part is kept when the image is cropped (to the card or header shape). The default is the center.
 - The post title is the page's only `<h1>`, so start body headings at `##`.
 - To hide a post without deleting it, set `draft: true` **and** change `filterOutDrafts` to `true` in that section's `[...page].astro`. It's currently `false`, so drafts still show.
 
