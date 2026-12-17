@@ -1,10 +1,15 @@
 import { defineConfig } from "astro/config";
 import image from "@astrojs/image";
+import rehypeExternalLinks from "./src/plugins/rehype-external-links.mjs";
 
 // https://astro.build/config
 // Static build: every page is generated at build time into dist/,
 // which Netlify serves directly (see netlify.toml).
 export default defineConfig({
+  markdown: {
+    // links to other sites in posts open in a new tab
+    rehypePlugins: [rehypeExternalLinks],
+  },
   integrations: [
     image({
       serviceEntryPoint: "@astrojs/image/sharp",
