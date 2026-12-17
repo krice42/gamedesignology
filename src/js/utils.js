@@ -21,6 +21,7 @@ export function formatBlogPosts(
     filterOutDrafts = true,
     filterOutFuturePosts = true,
     sortByDate = true,
+    sortByOrder = false,
     limit = undefined,
   } = {}
 ) {
@@ -38,13 +39,15 @@ export function formatBlogPosts(
     return acc;
   }, []);
 
-  // sortByDate or randomize
-  if (sortByDate) {
+  // sortByOrder (frontmatter `order`, lowest first) or sortByDate (newest first).
+  // With neither, posts keep the order they were loaded in.
+  if (sortByOrder) {
+    const pos = (post) => post.frontmatter.order ?? Infinity;
+    filteredPosts.sort((a, b) => pos(a) - pos(b));
+  } else if (sortByDate) {
     filteredPosts.sort(
       (a, b) => new Date(b.frontmatter.date) - new Date(a.frontmatter.date)
     );
-  } else {
-    filteredPosts.sort(() => Math.random() - 0.5);
   }
 
   // limit if number is passed

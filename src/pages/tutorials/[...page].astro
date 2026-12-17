@@ -2,40 +2,41 @@
 // component imports
 import MainLayout from "../../layouts/MainLayout.astro";
 import PostCard from "../../components/PostCard.astro";
-import Pagination from "../../components/Pagination.astro";
 import TutSideBar from "../../components/TutSideBar.astro";
 
 //uitls import
 import { formatBlogPosts } from "../../js/utils";
 export const prerender = true;
-export async function getStaticPaths({ paginate }) {
+export async function getStaticPaths() {
   const allPosts = await Astro.glob("./*.md");
   //Set up params below to decide how posts are presented.
   const formattedPosts = formatBlogPosts(allPosts, {
     filterOutDrafts: false,
     filterOutFuturePosts: false,
-    sortByDate: false,
+    sortByDate: true,
   });
 
-  return paginate(formattedPosts, { pageSize: 3 });
+  // One page with every post, no pagination.
+  return [{ params: { page: undefined }, props: { posts: formattedPosts } }];
 }
 
-const { page } = Astro.props;
+const { posts } = Astro.props;
 ---
 
 <MainLayout title="My Blog">
   <div class="category-banner">
     <h1 class="section-title">Tutorials</h1>
     <p class="banner-p">
-      Below you'll find content about various aspects of Game Design. You can
-      navigate through the posts individually or sort by category
+      Hands-on guides from my own projects. Each tutorial walks through how I
+      built something and the design thinking behind it, so you can build it
+      too.
     </p>
   </div>
   <section class="container" aria-label="Game Design Page">
     <TutSideBar class="sidenavcontainer" />
     <div class="post-container">
       {
-        page.data.map((post) => (
+        posts.map((post) => (
           <PostCard
             frontmatter={post.frontmatter}
             url={post.url}
@@ -44,6 +45,5 @@ const { page } = Astro.props;
         ))
       }
     </div>
-    <Pagination prevUrl={page.url.prev} nextUrl={page.url.next} />
   </section>
 </MainLayout>

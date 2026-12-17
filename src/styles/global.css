@@ -35,16 +35,18 @@ h6 {
 :root {
   /* colors */
   --_hue: 235;
+  /* brand orange, sampled from the logo (#FD6D04) */
+  --_brand: 25.3 98.4% 50.4%;
 
   /* Light Mode */
   --bkg--light: var(--_hue) 25% 97%;
   --txt--light: var(--_hue) 40% 5%;
-  --accent--light: var(--_hue) 55% 50%;
+  --accent--light: var(--_brand);
   --muted--light: var(--_hue) 30% 99%;
   /* Dark Mode */
   --bkg--dark: var(--_hue) 15% 10%;
   --txt--dark: var(--_hue) 20% 85%;
-  --accent--dark: var(--_hue) 50% 50%;
+  --accent--dark: var(--_brand);
   --muted--dark: var(--_hue) 20% 2%;
 
   --bkg: var(--bkg--light);
@@ -257,7 +259,7 @@ button {
     color var(--transition-ease-fast), box-shadow var(--transition-squish-slow);
 
   &:hover {
-    color: #ff8c00;
+    color: hsl(var(--accent));
   }
 
   &:focus {
@@ -327,7 +329,7 @@ button {
   }
 
   &[aria-current="page"] {
-    color: #ff8c00;
+    color: hsl(var(--accent));
   }
 
   &:hover {
@@ -474,36 +476,51 @@ button {
   }
 }
 
-/* about */
-.about {
-  display: grid;
-  gap: var(--space-lg);
+/* about me banner */
+.category-banner.about-banner {
+  display: flex;
   align-items: center;
-  margin-block: var(--space-xl);
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  padding-block: var(--space-md);
+  /* line up with the nav logo and the post cards */
+  padding-inline: var(--space-md);
 
-  @media --md {
-    grid-template-columns: 1fr 2fr;
-    place-content: center;
+  & .banner-p {
+    padding-bottom: 0;
   }
+}
 
-  & img {
-    border-radius: var(--radius-full);
-    height: 400px;
-    width: min(300px, 100%);
-    box-shadow: var(--shadow-lg);
-    object-fit: cover;
-    object-position: center;
+.about-name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
 
-    @media --md {
-      justify-self: end;
-    }
+  & .section-title {
+    margin-top: 0;
   }
+}
 
-  & .content {
-    display: grid;
-    gap: var(--space-xs);
-    max-width: var(--content-md);
+.about-social {
+  display: inline-flex;
+  color: white;
+  filter: drop-shadow(1px 1px 2px rgb(0 0 0 / 0.6));
+
+  &:hover {
+    color: white;
+    opacity: 0.8;
   }
+}
+
+.about-headshot {
+  width: 160px;
+  height: 160px;
+  /* rounded square, same corner ratio as the logo */
+  border-radius: 18%;
+  border: 4px solid white;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.35);
+  object-fit: cover;
+  object-position: center 45%;
 }
 
 /* posts */
@@ -512,6 +529,7 @@ button {
   margin-block: var(--space-md);
   display: flex;
   flex-direction: row;
+  flex-wrap: wrap;
 
   gap: var(--space-md);
 }
@@ -548,7 +566,7 @@ button {
 
 .category-badge {
   padding: 4px 10px;
-  background-color: #ff8c00;
+  background-color: hsl(var(--accent));
   box-shadow: var(--shadow-md);
   text-shadow: 1px 1px 2px black;
   border-radius: var(--radius-sm);
@@ -601,7 +619,7 @@ button {
 
 .card-title {
   font-size: 1.5rem;
-  color: orange;
+  color: hsl(var(--accent));
   display: block;
 
   &:hover {
@@ -739,24 +757,20 @@ header {
 
 main {
   width: 100%;
+  align-self: start;
 }
 
 .category-banner {
   min-height: 12em;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 10em;
+  /* line up with the nav logo and the post content */
+  padding-inline: var(--space-md);
   width: auto;
   display: grid;
-  background-color: #ff8c00;
+  background-color: hsl(var(--accent));
   border-top: solid 4px grey;
   text-shadow: 1px 1px 2px black;
-}
-
-@media screen and (max-width: 500px) {
-  .category-banner {
-    padding-left: 1em;
-  }
 }
 
 .temp-logo {
