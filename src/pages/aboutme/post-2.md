@@ -13,10 +13,11 @@ order: 4
 category: MMORPG
 ---
 
-## This is a Header
-# This is a Subheader
-Normal text goes here!
+## Game Master
 
-## This is a Header
-# This is a Subheader
-Normal text goes here!
+### Jan 2016 to July 2019 (3 yr 7 months)
+
+- Helped to identify, investigate and resolve issues relating to player accounts, events & bugs.
+- Cultivated strong value-added relationships with customers daily by delivering cutting edge product knowledge.
+- Trained six new hire LOTRO/DDO Game Masters.
+- Created comprehensive visual guides for team members.
