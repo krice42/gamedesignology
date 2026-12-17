@@ -578,7 +578,8 @@ button {
   font-size: var(--fs-sm);
   float: right;
 
-  &:hover {
+  /* only linked badges react to hover; About Me badges are plain labels */
+  &:is(a):hover {
     color: hsl(var(--muted));
     opacity: 0.8;
   }

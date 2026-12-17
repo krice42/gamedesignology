@@ -48,7 +48,7 @@ src/
 └── styles/global.css        ← design tokens and all component styles
 ```
 
-**How a post renders:** each `.md` file sets `layout: "../../layouts/TutorialPostLayout.astro"` in its frontmatter. That layout shows the `PostHeader` (category, title, date, hero image), then the post body, all wrapped in `MainLayout` (nav and footer).
+**How a post renders:** each `.md` file sets `layout: "../../layouts/TutorialPostLayout.astro"` in its frontmatter. That layout shows the `PostHeader` (title, date, header image), then the post body, all wrapped in `MainLayout` (nav and footer).
 
 **How lists work:** each section's `[...page].astro` collects its `.md` files with `Astro.glob()`, passes them through `formatBlogPosts()` and renders a `PostCard` for each one. Every post appears on a single page (there's no pagination), and the cards wrap onto new rows.
 
@@ -97,8 +97,8 @@ To delete a post, delete its `.md` file. It disappears from every list and categ
 
 ## Categories and sidebars
 
-- A post's `category` shows as a badge on its card and above its title.
-- `src/pages/category/[category].astro` creates a page for every category used by a **Game Design** or **Tutorials** post. About Me categories (MMORPG, ARPG) are shown as badges only and have no category page yet, so clicking them leads to the 404 page.
+- A post's `category` shows as a badge on its card, linking to that category's page. It isn't shown on the article page itself.
+- `src/pages/category/[category].astro` creates a page for every category used by a **Game Design** or **Tutorials** post. About Me categories (MMORPG, ARPG) have no category page, so their badges are plain labels: the About Me page passes `linkCategory={false}` to `PostCard`.
 - The sidebars are just link lists. Add or remove entries in `src/data/sideNavData.js` (Game Design) and `src/data/sideNavTutData.js` (Tutorials):
 
   ```js

@@ -8,7 +8,9 @@ import Link from "./Link.astro";
 // utils imports
 import { slugify, formatDate } from "../js/utils";
 
-const { frontmatter, url, tagType } = Astro.props;
+// linkCategory: false shows the category badge as a plain label
+// (for sections whose categories have no category page, like About Me)
+const { frontmatter, url, tagType, linkCategory = true } = Astro.props;
 
 const Tag = tagType;
 
@@ -40,9 +42,15 @@ const { title, date, author, image, description, category } = frontmatter;
     </div>
     <!-- <Link href={url} text="View" style="secondary" /> -->
     <small>
-      <a href={`/category/${slugify(category)}/`} class="category-badge"
-        >{category}</a
-      >
+      {
+        linkCategory ? (
+          <a href={`/category/${slugify(category)}/`} class="category-badge">
+            {category}
+          </a>
+        ) : (
+          <span class="category-badge">{category}</span>
+        )
+      }
     </small>
   </div>
 </article>

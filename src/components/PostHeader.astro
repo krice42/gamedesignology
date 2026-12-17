@@ -3,14 +3,13 @@
 import { Picture } from "@astrojs/image/components";
 
 // utils imports
-import { formatDate, slugify } from "../js/utils";
+import { formatDate } from "../js/utils";
 
-const { title, description, date, category, author, image } = Astro.props;
+const { title, date, image } = Astro.props;
 ---
 
 <header>
   <div class="container">
-    <small><a href={`../category/${slugify(category)}`}>{category}</a></small>
     <h1 class="h2">{title}</h1>
     <p>{formatDate(date)}</p>
   </div>
