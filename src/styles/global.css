@@ -420,9 +420,8 @@ button {
   justify-content: space-between;
   align-items: center;
   width: 100%;
-  max-width: 1700px;
   max-height: 50px;
-  margin-inline: auto;
+  /* full width, so the logo lines up with the banners and cards */
   padding-inline: var(--space-md);
 }
 
@@ -437,7 +436,7 @@ button {
 .logomark {
   display: grid;
   place-items: center;
-  padding: var(--space-2xs);
+  padding-block: var(--space-2xs);
   /* never let the nav links squeeze the logo */
   flex-shrink: 0;
 }
