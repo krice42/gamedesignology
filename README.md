@@ -144,7 +144,7 @@ The `--space-2xs` … `--space-3xl` and `--fs-*` variables scale with screen wid
 |---|---|
 | `.navbar`, `.logomark`, `.site-logo` | top menu and logo |
 | `.category-banner` | orange section banners |
-| `.about-banner`, `.about-headshot`, `.about-social` | About Me banner, headshot and LinkedIn icon |
+| `.about-banner`, `.about-headshot`, `.about-social` | About Me banner, headshot and social icons (LinkedIn, X) |
 | `.post-container`, `.card`, `.card-title`, `.category-badge` | post card grid |
 | `.sidenavbar` | sidebars on Game Design and Tutorials |
 | `.post-content` | the body of a post |
@@ -161,7 +161,7 @@ If the logo changes, regenerate all of these from the new source image at the sa
 
 ## About Me banner
 
-The headshot, name, tagline and LinkedIn link are in `src/pages/aboutme/[...page].astro`. The headshot file is `public/images/headshot.jpg` (600×800, shown as a 160px rounded square).
+The headshot, name, tagline and LinkedIn and X links are in `src/pages/aboutme/[...page].astro`. The headshot file is `public/images/headshot.jpg` (600×800, shown as a 160px rounded square).
 
 ---
 
