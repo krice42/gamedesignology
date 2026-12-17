@@ -1,6 +1,6 @@
 ---
 // library import
-import { Image } from "@astrojs/image/components";
+import { Picture } from "@astrojs/image/components";
 
 // utils imports
 import { formatDate, slugify } from "../js/utils";
@@ -14,15 +14,21 @@ const { title, description, date, category, author, image } = Astro.props;
     <h1 class="h2">{title}</h1>
     <p>{formatDate(date)}</p>
   </div>
-  <Image
+  <!--
+    Generated at several widths in a true 5:2 crop; the browser picks the
+    smallest one that's sharp at the visitor's screen width. The CSS keeps
+    the same 5:2 shape, so the image is never stretched or re-cropped.
+  -->
+  <Picture
     src={image.src}
     alt={image.alt}
-    width="1200"
-    height="600"
-    format="avif"
-    fit="cover"
-    quality={80}
+    widths={[640, 960, 1280, 1920, 2560]}
+    sizes="100vw"
     aspectRatio="5:2"
+    fit="cover"
+    position={image.position}
+    formats={["avif", "webp"]}
+    loading="eager"
     class="hero-image"
   />
 </header>

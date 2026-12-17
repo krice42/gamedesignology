@@ -5,11 +5,23 @@ import PostHeader from "../components/PostHeader.astro";
 
 const { frontmatter } = Astro.props;
 
-const { title, description, date, category, author, image } = frontmatter;
+const { title, description, date, category, author, image, banner } =
+  frontmatter;
+
+// `image` is the card thumbnail. `banner` (optional) is the large header image
+// on the post page; posts without one reuse the thumbnail.
+const headerImage = banner ?? image;
 ---
 
 <MainLayout {title} {description}>
-  <PostHeader {title} {description} {date} {category} {author} {image} />
+  <PostHeader
+    {title}
+    {description}
+    {date}
+    {category}
+    {author}
+    image={headerImage}
+  />
 
   <div class="post-content">
     <div class="content">

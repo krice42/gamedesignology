@@ -65,6 +65,8 @@ title: "Your Post Title"
 date: 2026-01-15
 author: Kory Rice
 image: { src: "/images/your-image.png", alt: "Describe the image" }
+# Optional: a different, wider image for the header on the post page
+banner: { src: "/images/your-banner.webp", alt: "Describe the image" }
 description: "One or two sentences for search engines and link previews"
 draft: false
 category: Game Balance
@@ -79,7 +81,8 @@ order: 1
 Body text, - bullet lists, [links](https://example.com) and so on.
 ```
 
-- Put the cover image in `public/images/`. It's shown cropped to 5:2 at the top of the post and 4:1 on cards, so keep the important part near the middle.
+- Put images in `public/images/`. `image` is the **card thumbnail**, cropped to 4:1. `banner` is the **large header** at the top of the post page, cropped to a wide strip. If a post has no `banner`, the header uses `image`. Keep the important part of each image near the middle.
+- Banners can add `position` (`left`, `right`, `top`, `bottom`, or combinations like `right top`) to choose which part is kept when the image is cropped to the header shape. The default is the center.
 - The post title is the page's only `<h1>`, so start body headings at `##`.
 - To hide a post without deleting it, set `draft: true` **and** change `filterOutDrafts` to `true` in that section's `[...page].astro`. It's currently `false`, so drafts still show.
 

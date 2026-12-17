@@ -701,8 +701,19 @@ header {
   }
 }
 
+header picture {
+  display: block;
+  width: 100%;
+}
+
 .hero-image {
   box-shadow: var(--shadow-md);
+  width: 100%;
+  height: auto;
+  /* same shape the images are generated at, so nothing is stretched */
+  aspect-ratio: 5 / 2;
+  /* keep very wide, short windows from being mostly header */
+  max-height: 75vh;
   object-fit: cover;
 
   @media --lg {

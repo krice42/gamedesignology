@@ -5,6 +5,8 @@ title: Ashes of Creation
 date: 2026-01-01
 author: Kory Rice
 image: { src: "/images/aoc_cover.png", alt: "A picture of a coder" }
+# Large header image on this page (the card above keeps `image`)
+banner: { src: "/images/aoc_banner.webp", alt: "A horned, winged demon with glowing red eyes rising out of red mist" }
 # For SEO
 description: Have you ever wondered what the most important items of life are? Well, wonder no more!
 draft: false

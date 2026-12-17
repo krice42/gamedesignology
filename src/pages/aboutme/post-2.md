@@ -5,6 +5,9 @@ title: Dungeons & Dragons Online
 date: 2019-07-20
 author: Kory Rice
 image: { src: "/images/ddo_cover.png", alt: "A picture of a coder" }
+# Large header image on this page (the card above keeps `image`).
+# position: which part to keep when cropping to the header shape
+banner: { src: "/images/ddo_banner.webp", alt: "Five chromatic dragon heads roaring, led by a red dragon with fire in its throat", position: "right" }
 # For SEO
 description: Have you ever wondered what the most important items of life are? Well, wonder no more!
 draft: false

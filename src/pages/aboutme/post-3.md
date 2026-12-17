@@ -5,6 +5,9 @@ title: Lord of the Rings Online
 date: 2019-07-20
 author: Kory Rice
 image: { src: "/images/lotro_cover.png", alt: "A picture of a coder" }
+# Large header image on this page (the card above keeps `image`).
+# position: which part to keep when cropping to the header shape
+banner: { src: "/images/lotro_banner.webp", alt: "A shield-maiden drives her sword into an armored, crowned wraith as a halfling strikes from below, amid a battlefield", position: "top" }
 # For SEO
 description: Have you ever wondered what the most important items of life are? Well, wonder no more!
 draft: false
