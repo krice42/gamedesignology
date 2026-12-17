@@ -438,6 +438,8 @@ button {
   display: grid;
   place-items: center;
   padding: var(--space-2xs);
+  /* never let the nav links squeeze the logo */
+  flex-shrink: 0;
 }
 
 [aria-label="pages"] {
@@ -773,9 +775,16 @@ main {
   text-shadow: 1px 1px 2px black;
 }
 
-.temp-logo {
+.site-logo {
   width: 68px;
   height: 68px;
+  max-width: none;
+  object-fit: contain;
+
+  @media (width < 480px) {
+    width: 48px;
+    height: 48px;
+  }
 }
 
 .banner-p {

@@ -1,165 +1,181 @@
-# gamedesignology
- 
-# Game Designology — How the Site Works
+# Game Designology
 
-## Tech Stack
-- **Astro** — static site framework that turns `.astro` components + `.md` files into HTML
-- **Custom CSS** — all styling lives in `src/styles/global.css` (no Tailwind)
-- **Netlify** — deployment target (configured in `astro.config.mjs` and `static.json`)
-- **@astrojs/image** — automatic image optimization (WebP/AVIF output)
+Kory Rice's game design portfolio, live at **https://gamedesignology.com**.
+
+## Tech stack
+
+- **[Astro 2](https://astro.build)**: builds `.astro` components and `.md` posts into a fully static site
+- **@astrojs/image**: resizes post images and converts them to WebP/AVIF at build time
+- **Custom CSS**: all styling lives in `src/styles/global.css` (no Tailwind)
+- **Netlify**: hosts the site and redeploys automatically on every push to `main`
+
+## Running it locally
+
+```sh
+npm install
+npm run dev       # dev server at http://localhost:3000
+npm run build     # static build into dist/
+npm run preview   # serve the built dist/ folder
+```
 
 ---
 
-## How the Site Is Structured
+## Project structure
 
 ```
+public/
+├── favicon.ico, icon-192.png, apple-touch-icon.png   ← site icons
+└── images/                                           ← headshot, logo, post covers
 src/
-├── pages/           ← Every file here becomes a URL route
-│   ├── index.astro          → /
-│   ├── about.astro          → /about
-│   ├── 404.astro            → /404
+├── pages/                   ← every file here becomes a URL
+│   ├── index.astro                  → /  (latest 3 Game Design + Tutorials posts)
+│   ├── 404.astro                    → shown for any unknown URL
 │   ├── gamedesign/
-│   │   ├── [...page].astro  → /gamedesign/ (paginated list)
-│   │   ├── post-1.md        → /gamedesign/post-1
-│   │   └── ...
+│   │   ├── [...page].astro          → /gamedesign/  (list of all posts)
+│   │   └── post-1.md                → /gamedesign/post-1
 │   ├── tutorials/
-│   │   ├── [...page].astro  → /tutorials/
-│   │   └── post-1.md        → /tutorials/post-1
+│   │   ├── [...page].astro          → /tutorials/
+│   │   └── post-1.md                → /tutorials/post-1
+│   ├── aboutme/
+│   │   ├── [...page].astro          → /aboutme/  (headshot banner + project cards)
+│   │   └── post-1.md … post-4.md    → /aboutme/post-1 …
 │   └── category/
-│       └── [category].astro → /category/game-balance, etc.
-├── components/      ← Reusable UI pieces (Nav, Footer, PostCard, etc.)
-├── layouts/         ← Page wrappers (MainLayout, TutorialPostLayout)
-├── data/            ← Navigation link lists
-├── js/              ← Utility functions (slugify, formatDate, formatBlogPosts)
-└── styles/          ← global.css — all design tokens and component styles
+│       └── [category].astro         → /category/game-balance, etc.
+├── components/              ← Nav, MainFoot, PostCard, PostHeader, SideBar, Link…
+├── layouts/                 ← MainLayout (nav + footer), MainHead (<head>), TutorialPostLayout
+├── data/                    ← nav and sidebar link lists
+├── js/                      ← utils (slugify, formatDate, formatBlogPosts), nav.js
+└── styles/global.css        ← design tokens and all component styles
 ```
 
-**How a blog post renders:**
-1. A `.md` file (e.g. `post-1.md`) declares `layout: "../../layouts/TutorialPostLayout.astro"` in its frontmatter
-2. Astro feeds the markdown content + frontmatter into that layout
-3. `TutorialPostLayout` renders the `PostHeader` (hero image, title, date, category) then the post body
-4. The whole thing is wrapped in `MainLayout` which adds the Nav and Footer
+**How a post renders:** each `.md` file sets `layout: "../../layouts/TutorialPostLayout.astro"` in its frontmatter. That layout shows the `PostHeader` (category, title, date, hero image), then the post body, all wrapped in `MainLayout` (nav and footer).
 
-**How the homepage works:**
-`index.astro` uses `Astro.glob()` to collect all `.md` files from both sections, runs them through `formatBlogPosts()` (sorts by date, filters drafts), takes the latest 3 from each, and renders them as `PostCard` components.
+**How lists work:** each section's `[...page].astro` collects its `.md` files with `Astro.glob()`, passes them through `formatBlogPosts()` and renders a `PostCard` for each one. Every post appears on a single page (there's no pagination), and the cards wrap onto new rows.
 
 ---
 
-## How to Update the Look
+## Adding a post
 
-All visual design lives in **`src/styles/global.css`**.
-
-### Colors
-At the top of the file, CSS variables define the entire color palette:
-```css
-/* Light mode */
---color-bg: ...         /* page background */
---color-text: ...       /* body text */
---color-accent: #ff8c00 /* orange highlights, links, badges */
-
-/* Dark mode (inside @media (prefers-color-scheme: dark)) */
-```
-Change `--color-accent` to swap the orange highlights across the whole site at once.
-
-### Fonts
-The font is loaded in **`src/layouts/MainHead.astro`** via Google Fonts:
-```html
-<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible..." />
-```
-Replace the font name there, then update `font-family` in `global.css`.
-
-### Spacing & Font Sizes
-Defined as CSS custom properties using a scale system:
-```css
---space-xs, --space-sm, --space-md ...
---fs-sm, --fs-base, --fs-lg, --fs-xl ...
-```
-Adjusting these cascades changes throughout the whole site.
-
-### Component-level Styles
-Each UI section has its own class block in `global.css`:
-- `.navbar` — top navigation bar
-- `.card` — post preview cards
-- `.sidenavbar` — left sidebar
-- `.category-banner` — orange category header sections
-- `.about` — the about page grid
-- `.post-content` — individual post layout
-
-### Logo
-Replace `public/temp-logo.jpg` with a new image (keep the same filename, or update the reference in `src/components/Nav.astro`).
-
----
-
-## How to Add a Blog Post
-
-Create a new `.md` file in the appropriate folder. Copy the frontmatter from an existing post:
+Create a new `.md` file in `src/pages/gamedesign/`, `src/pages/tutorials/` or `src/pages/aboutme/`:
 
 ```markdown
 ---
 layout: "../../layouts/TutorialPostLayout.astro"
 title: "Your Post Title"
-date: 2024-01-15
-author: "Author Name"
-image:
-  src: "/images/your-image.jpg"
-  alt: "Image description"
-description: "Brief SEO description"
+date: 2026-01-15
+author: Kory Rice
+image: { src: "/images/your-image.png", alt: "Describe the image" }
+description: "One or two sentences for search engines and link previews"
 draft: false
-category: "Game Balance"
+category: Game Balance
+# About Me posts only: position on the page (1 = first)
+order: 1
 ---
 
-Your post content here in Markdown.
+## Heading
+
+### Subheading
+
+Body text, - bullet lists, [links](https://example.com) and so on.
 ```
 
-- Drop the image in `public/images/`
-- `category` must match an existing category slug (e.g. `"Game Balance"`, `"Map Making"`, `"Game Logic"`, `"Unreal"`) or add a new one (see below)
-- Set `draft: true` to hide the post without deleting it
+- Put the cover image in `public/images/`. It's shown cropped to 5:2 at the top of the post and 4:1 on cards, so keep the important part near the middle.
+- The post title is the page's only `<h1>`, so start body headings at `##`.
+- To hide a post without deleting it, set `draft: true` **and** change `filterOutDrafts` to `true` in that section's `[...page].astro`. It's currently `false`, so drafts still show.
+
+### Sort order
+
+- **Home, Game Design, Tutorials and category pages:** newest `date` first.
+- **About Me:** by the `order` field, lowest first. Posts without `order` go to the end. To move a card, change the numbers.
+
+To delete a post, delete its `.md` file. It disappears from every list and category page.
 
 ---
 
-## How to Remove a Blog Post
+## Categories and sidebars
 
-Delete the `.md` file. The post will disappear from all lists, pagination, and category pages automatically.
+- A post's `category` shows as a badge on its card and above its title.
+- `src/pages/category/[category].astro` creates a page for every category used by a **Game Design** or **Tutorials** post. About Me categories (MMORPG, ARPG) are shown as badges only and have no category page yet, so clicking them leads to the 404 page.
+- The sidebars are just link lists. Add or remove entries in `src/data/sideNavData.js` (Game Design) and `src/data/sideNavTutData.js` (Tutorials):
 
----
+  ```js
+  { name: "Level Design", path: "/category/level-design" },
+  ```
 
-## How to Add a New Section (e.g. `/reviews/`)
+  The path is the category name lowercased, with spaces replaced by dashes.
 
-1. **Create the folder and posts:** `src/pages/reviews/post-1.md`, etc.
-2. **Create a paginated index page:** Copy `src/pages/gamedesign/[...page].astro`, update the `Astro.glob()` path to point at `../reviews/*.md`
-3. **Add it to the nav:** Open `src/data/navData.js` and add:
-   ```js
-   { text: "Reviews", href: "/reviews/" }
-   ```
-4. **Optionally add a sidebar:** Copy `src/components/SideBar.astro`, update its links, and drop it into the new section's layout
+## Navigation
 
----
+Top-menu links live in `src/data/navData.js`:
 
-## How to Add a New Category
+```js
+{ name: "Game Design", path: "/gamedesign/" },
+```
 
-1. Add posts with the new category name in their frontmatter (e.g. `category: "Level Design"`)
-2. Open the relevant sidebar data file (`src/data/sideNavData.js` or `sideNavTutData.js`) and add:
-   ```js
-   { text: "Level Design", href: "/category/level-design" }
-   ```
-3. The category page (`src/pages/category/[category].astro`) is already dynamic — it will automatically handle the new category route
+To add a new section (for example `/reviews/`), copy `src/pages/tutorials/` to `src/pages/reviews/`, edit the banner text in its `[...page].astro`, and add a link to `navData.js`.
 
 ---
 
-## How to Remove a Page
+## Changing the look
 
-| Page type | How to remove |
-|-----------|--------------|
-| Blog post | Delete the `.md` file |
-| Static page (about, etc.) | Delete the `.astro` file from `src/pages/` |
-| Entire section | Delete the folder under `src/pages/`, remove its entry from `navData.js` |
-| Category | Remove posts with that category + remove its entry from the sidebar data file |
+All of the styling lives in `src/styles/global.css`.
+
+### Colors
+
+The brand orange is set in one place near the top of the file. It was sampled from the logo (#FD6D04):
+
+```css
+--_brand: 25.3 98.4% 50.4%;   /* hue saturation lightness */
+```
+
+Everything orange uses it through `hsl(var(--accent))`: banners, badges, card titles, link hover, the current page in the menu, text selection and focus rings. Background and text colors are `--bkg` and `--txt`, with light and dark versions that follow the visitor's system setting.
+
+### Fonts
+
+The font (Atkinson Hyperlegible) is loaded from Google Fonts in `src/layouts/MainHead.astro`. To change it, replace the font link there and update `font-family` on `body` in `global.css`.
+
+### Spacing and type scale
+
+The `--space-2xs` … `--space-3xl` and `--fs-*` variables scale with screen width. Changing them updates spacing and text sizes across the whole site.
+
+### Main style blocks
+
+| Class | What it styles |
+|---|---|
+| `.navbar`, `.logomark`, `.site-logo` | top menu and logo |
+| `.category-banner` | orange section banners |
+| `.about-banner`, `.about-headshot`, `.about-social` | About Me banner, headshot and LinkedIn icon |
+| `.post-container`, `.card`, `.card-title`, `.category-badge` | post card grid |
+| `.sidenavbar` | sidebars on Game Design and Tutorials |
+| `.post-content` | the body of a post |
 
 ---
 
-## Deployment (Netlify)
+## Logo and icons
 
-The project is pre-configured for Netlify. To deploy:
-1. Push the project to GitHub
-2. Connect the repo to Netlify
-3. Build command: `npm run build` / Publish directory: `dist`
+- **Source logo:** `public/images/GameDesignologyLogo.png`.
+- **Nav logo:** `public/images/logo-nav.png`, a 136×136 copy shown at 68px (48px on phones). It's referenced in `src/components/Nav.astro`.
+- **Favicons:** `public/favicon.ico` (16/32/48px), `public/icon-192.png` and `public/apple-touch-icon.png` (180px, with the corners filled in orange for iOS). They're linked from `src/layouts/MainHead.astro`.
+
+If the logo changes, regenerate all of these from the new source image at the same sizes and keep the filenames.
+
+## About Me banner
+
+The headshot, name, tagline and LinkedIn link are in `src/pages/aboutme/[...page].astro`. The headshot file is `public/images/headshot.jpg` (600×800, shown as a 160px rounded square).
+
+---
+
+## Deployment
+
+Netlify builds the site from `main` using `netlify.toml`:
+
+- build command `npm run build`, publish directory `dist`, Node 22
+- long-term caching for Astro's hashed files in `/_astro/`
+
+Push to `main` and Netlify rebuilds and redeploys within a minute or two. The domain `gamedesignology.com` uses Netlify DNS, and HTTPS is managed by Netlify.
+
+## Known quirks
+
+- **Image cache is off:** `@astrojs/image` crashes builds on Windows when its cache is on, so `astro.config.mjs` sets `cacheDir: false`. Builds re-optimize every image, which takes a few seconds.
+- **CSS warning on build:** `Unexpected "(" … .link (svg)` comes from the original template's CSS and doesn't affect the site.
+- **Old dependencies:** the project is on Astro 2, and `@astrojs/image` is deprecated (newer Astro versions build image support in). Upgrading is a separate project.
