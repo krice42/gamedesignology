@@ -702,6 +702,40 @@ header {
   }
 }
 
+/* code screenshots in posts: shown at their own size (never stretched),
+   shrinking to fit narrow screens */
+.code-figure {
+  display: grid;
+  gap: var(--space-2xs);
+  margin-block: var(--space-sm);
+
+  & img {
+    width: auto;
+    height: auto;
+    max-width: min(100%, 1040px);
+    border-radius: 6px;
+    box-shadow: var(--shadow-md);
+  }
+
+  & figcaption {
+    font-size: var(--step--1, 0.875rem);
+    opacity: 0.75;
+  }
+}
+
+/* regular images in posts (photos, memes): capped so they don't dominate the text */
+.post-figure {
+  margin-block: var(--space-sm);
+
+  & img {
+    width: 100%;
+    height: auto;
+    max-width: 600px;
+    border-radius: 6px;
+    box-shadow: var(--shadow-md);
+  }
+}
+
 header picture {
   display: block;
   width: 100%;
