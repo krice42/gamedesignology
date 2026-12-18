@@ -5,10 +5,6 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # Run sharp/libvips image processing on one thread per image. The build
-  # crashed once with a segmentation fault while optimizing images; the old
-  # sharp 0.32 that @astrojs/image uses is prone to this under heavy threading.
-  VIPS_CONCURRENCY = "1"
 
 # Long-lived caching for Astro's hashed build assets
 [[headers]]
