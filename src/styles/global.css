@@ -728,9 +728,10 @@ header {
   margin-block: var(--space-sm);
 
   & img {
-    width: 100%;
+    /* own size, never stretched; large images cap at 600px */
+    width: auto;
     height: auto;
-    max-width: 600px;
+    max-width: min(100%, 600px);
     border-radius: 6px;
     box-shadow: var(--shadow-md);
   }
